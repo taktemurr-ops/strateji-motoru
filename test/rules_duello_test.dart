@@ -37,8 +37,8 @@ void main() {
       }
       // ignore: avoid_print
       print('${e.key} bot×bot: koltuk0 ${wins[0]}, koltuk1 ${wins[1]}, berabere ${wins[2]}, ort. ${moves / 40} hamle');
-      expect(wins[0], lessThanOrEqualTo(34), reason: 'ilk koltuk ezici kayırılıyor');
-      expect(wins[1], lessThanOrEqualTo(34), reason: 'ikinci koltuk ezici kayırılıyor');
+      expect(wins[0], lessThanOrEqualTo(30), reason: 'ilk koltuk ezici kayırılıyor');
+      expect(wins[1], lessThanOrEqualTo(30), reason: 'ikinci koltuk ezici kayırılıyor');
     });
   }
 }

@@ -804,6 +804,11 @@ class TDuel implements DuelGame {
   int _applied = 0;
   static const int maxRounds = 20;
 
+  /// Kura: ilk raundu hangi tarafın açacağı tohumla seçilir (sonra her raunt
+  /// el değiştirir). Eskiden hep mavi açıyordu; bot×bot 40 maçta ikinci
+  /// başlayan 34 kez kazanıyordu (önce yaklaşan ilk darbeyi yiyor).
+  late final int firstSide;
+
   TDuel(this.seed) {
     final r = SeededRandom(mixSeed([seed, 7708]));
     const last = kTN * kTN - 1;
@@ -846,12 +851,13 @@ class TDuel implements DuelGame {
     for (var i = 0; i < kHeroes.length; i++) {
       army.add(DUnit(1, i, kTN - 1 - xs[i], 0, kHeroes[i].hp));
     }
+    firstSide = r.chance(0.5) ? 0 : 1;
     _newRound();
   }
 
   void _newRound() {
     final ids = [for (var i = 0; i < army.length; i++) if (army[i].hp > 0) i];
-    final first = round.isOdd ? 0 : 1;
+    final first = round.isOdd ? firstSide : 1 - firstSide;
     ids.sort((a, b) {
       final ua = army[a], ub = army[b];
       final c = ub.t.spd.compareTo(ua.t.spd);
