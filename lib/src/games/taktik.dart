@@ -1063,13 +1063,17 @@ class TDuel implements DuelGame {
     final foes = [for (final f in army) if (f.hp > 0 && f.side != u.side) f];
     final allies = [for (final a in army) if (a.hp > 0 && a.side == u.side) a];
     final rm = reach(u);
-    final cells = rm.keys.toList()..sort();
+    // Eşitlikte ayna simetrik tercih: kırmızı için hücreler ters sırada
+    // (harita merkezde nokta simetrik). Eskiden iki taraf da üst sıraları
+    // seçiyordu: mavi eşitlikte öne, kırmızı geriye çekiliyordu.
+    final mirror = u.side == 1;
+    final cells = rm.keys.toList()..sort((a, b) => mirror ? b.compareTo(a) : a.compareTo(b));
     if (u.cd == 0) {
       if (u.type == 2) {
         final hurt = [for (final a in allies) if (a.maxHp - a.hp >= 5) a];
         final byDist = [...cells]..sort((a, b) {
             final c = rm[a]!.compareTo(rm[b]!);
-            return c != 0 ? c : a.compareTo(b);
+            return c != 0 ? c : (mirror ? b.compareTo(a) : a.compareTo(b));
           });
         for (final h in byDist) {
           for (final a in hurt) {
@@ -1083,8 +1087,9 @@ class TDuel implements DuelGame {
         var bn = 1;
         for (final h in cells) {
           final hx = h % kTN, hy = h ~/ kTN;
-          for (var cy = 0; cy < kTN; cy++) {
-            for (var cx = 0; cx < kTN; cx++) {
+          for (var iy = 0; iy < kTN; iy++) {
+            for (var ix = 0; ix < kTN; ix++) {
+              final cx = mirror ? kTN - 1 - ix : ix, cy = mirror ? kTN - 1 - iy : iy;
               if (_md(hx, hy, cx, cy) > 4) continue;
               final n = volleyAt(u.side, cx, cy).length;
               if (n >= 2 && n > bn) {
