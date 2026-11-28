@@ -54,3 +54,17 @@ jobs:
             convert "$f" -resize '1400x1400>' -quality 60 "${f%.png}.jpg"
             echo "SHOT|${f%.png}|$(base64 -w0 "${f%.png}.jpg")"
           done
+
+  # Çok istemcili çevrimiçi masa (2 cihaz, kopma/geri dönüş, gecikme, Arapça, ayrışma denetimi).
+  online:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.9"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test --reporter expanded --tags online --run-skipped test/online_multi_test.dart
