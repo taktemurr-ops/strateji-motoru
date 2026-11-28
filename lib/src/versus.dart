@@ -110,6 +110,11 @@ mixin DuelHost<T extends StatefulWidget> on State<T> {
   DuelMode mode = DuelMode.hotseat;
   StratNet? net;
 
+  /// Test teşhisi.
+  @visibleForTesting
+  String get debugInfo =>
+      'viewer=$viewer mode=$mode seat=${game.turnSeat} key=${game.turnKey} left=$turnLeft over=${game.over} applied=${game.applied} next=${net?.next} buf=${net?._buf.keys.toList()}';
+
   /// Ekranın alt tarafında görünen koltuk.
   int viewer = 0;
 

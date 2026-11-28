@@ -126,7 +126,15 @@ Future<void> _play(WidgetTester tester, _Rig rig, {int maxSeconds = 4000, Future
     }
     if (at != null && ms % 1000 == 0) await at(ms ~/ 1000);
   }
-  expect(rig.done, isTrue, reason: '${rig.c.name}: maç ${maxSeconds}s içinde bitmedi (hamle: ${rig.t.moveCount})');
+  final info = <String>[];
+  for (final e in find.byWidgetPredicate((_) => true).evaluate()) {
+    if (e is StatefulElement) {
+      try {
+        info.add((e.state as dynamic).debugInfo as String);
+      } catch (_) {}
+    }
+  }
+  expect(rig.done, isTrue, reason: '${rig.c.name}: maç ${maxSeconds}s içinde bitmedi (hamle: ${rig.t.moveCount}) $info');
   // Ayrışma denetimi: iki cihaz aynı maçı gördüyse ikisi birden kazanmış olamaz.
   final won = rig.results.where((r) => r!.won).length;
   expect(won, lessThanOrEqualTo(1), reason: '${rig.c.name}: iki cihaz da kazandığını gördü (ayrışma)');
