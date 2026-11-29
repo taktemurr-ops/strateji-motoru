@@ -1,5 +1,7 @@
 import 'package:studio_core/core/strings.dart';
 
+import 'games/destan_texts.dart';
+
 /// strateji-motoru'nun kısa metinleri (33 dil). Sıra:
 /// tr en de es fr ar fa he ur ru uk pl cs ro hu el it pt nl sv da nb fi ja ko zh hi bn id ms th vi fil
 const Map<String, List<String>> kStratejiTexts = {
@@ -353,6 +355,6 @@ const Map<String, List<String>> kStratejiTexts = {
 
 /// Kısa metin; anahtar yoksa anahtarın kendisi.
 String st(String lang, String key) {
-  final l = kStratejiTexts[key];
+  final l = kStratejiTexts[key] ?? kDestanTexts[key];
   return l == null ? key : Strings.pick(l, lang);
 }

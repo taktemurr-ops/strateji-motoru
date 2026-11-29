@@ -144,7 +144,7 @@ void main() {
   });
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  const games = {'zindan': 'oyun-zindan-kesfi', 'deste': 'oyun-deste-kurma', 'hayatta': 'oyun-hayatta-kalma', 'zar': 'oyun-zar-macerasi', 'altigen': 'oyun-altigen-savas-oyunu', 'taktik': 'oyun-sira-tabanli-taktik', 'savasci': 'oyun-otomatik-savasci', 'zindanusta': 'oyun-zindan-ustasi', 'arena': 'oyun-kum-saati-arenasi', 'vadi': 'oyun-vadi-kurucu', 'krallik': 'oyun-dort-mevsim-krallik', 'harita': 'oyun-harita-defteri', 'suru': 'oyun-suru-avcisi', 'sekme': 'oyun-top-sekme-zindani', 'heybe': 'oyun-heybe-savaslari', 'kale': 'oyun-kale-kusatmasi'};
+  const games = {'zindan': 'oyun-zindan-kesfi', 'deste': 'oyun-deste-kurma', 'hayatta': 'oyun-hayatta-kalma', 'zar': 'oyun-zar-macerasi', 'altigen': 'oyun-altigen-savas-oyunu', 'taktik': 'oyun-sira-tabanli-taktik', 'savasci': 'oyun-otomatik-savasci', 'zindanusta': 'oyun-zindan-ustasi', 'arena': 'oyun-kum-saati-arenasi', 'vadi': 'oyun-vadi-kurucu', 'krallik': 'oyun-dort-mevsim-krallik', 'harita': 'oyun-harita-defteri', 'suru': 'oyun-suru-avcisi', 'sekme': 'oyun-top-sekme-zindani', 'heybe': 'oyun-heybe-savaslari', 'kale': 'oyun-kale-kusatmasi', 'destan': 'oyun-destan-kartlari'};
   final only = Platform.environment['SHOTS_ONLY'] ?? '';
   const tel = Size(393, 852), tab = Size(1280, 800);
 
@@ -169,6 +169,7 @@ void main() {
       await t.pump(const Duration(seconds: 1));
       for (final lang in const ['ar', 'ja']) {
         await _open(t, StratejiStage(ctx: _ctx(l1, lang), rules: rules), lang, tel);
+        await _play(t, tel, 5);
         shots.add(await _grab(t));
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 1));

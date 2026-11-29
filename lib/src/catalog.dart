@@ -2,6 +2,7 @@ import 'core.dart';
 import 'games/altigen.dart';
 import 'games/arena.dart';
 import 'games/deste.dart';
+import 'games/destan.dart';
 import 'games/harita.dart';
 import 'games/hayatta.dart';
 import 'games/heybe.dart';
@@ -34,6 +35,7 @@ const Map<String, StratejiKind> kStratejiKinds = {
   'heybe': HeybeKind(),
   'sekme': SekmeKind(),
   'kale': KaleKind(),
+  'destan': DestanKind(),
 };
 
 StratejiRules stratejiRulesFor(String gameId, String kind) => stratejiRules(gameId, kStratejiKinds[kind]!);
