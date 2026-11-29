@@ -760,7 +760,14 @@ class DkCardView extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Text(name, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: small ? 11 : 12, fontWeight: FontWeight.w800, color: DkColors.ink)),
+                    // Büyük yazıda ad kesilmez: kart genişliğinde en çok üç satır, sığmazsa küçülür.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: SizedBox(
+                        width: w - 8,
+                        child: Text(name, textAlign: TextAlign.center, maxLines: 3, style: TextStyle(fontSize: small ? 11 : 12, fontWeight: FontWeight.w800, color: DkColors.ink)),
+                      ),
+                    ),
                   ),
                 ),
                 Padding(
