@@ -211,15 +211,17 @@ class _DkViewState extends State<_DkView> with Clock, MetaLoader {
           if (legend) _legend(lang),
         ]),
         bottom: s.phase == 1
-            ? SizedBox(
-                width: double.infinity,
+            ? Align(
+                heightFactor: 1,
+                child: SizedBox(
+                width: 480,
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(backgroundColor: DkColors.wool, foregroundColor: Colors.white),
                   onPressed: ended ? null : () => _act((s) => s.endTurn()),
                   icon: Icon(hinted == -1 ? Icons.lightbulb : Icons.skip_next),
                   label: Text(st(lang, 'endTurn')),
                 ),
-              )
+              ))
             : null,
       ),
     ]);
