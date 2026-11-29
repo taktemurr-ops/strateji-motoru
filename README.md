@@ -15,10 +15,10 @@ Strateji ve Roguelike ailesinin ortak motoru. On oyun türü:
 | `krallik` | Dört Mevsim Krallık | Sağa/sola kaydırılan 240 karar kartı (TR/EN); halk, hazine, ordu ve doğayı yıllar boyunca dengede tut. |
 | `harita` | Harita Defteri | 11×11 haritaya keşif biçimleri çiz; her mevsim iki hedef kartı puanlanır. |
 
-- Her bölüm tohumdan deterministik üretilir ve **yapay zekâ oyuncu** temel donanımla kazanabiliyorsa kabul edilir (`StratejiKind.check`).
+- Her bölüm tohumdan deterministik üretilir ve **bilgisayar oyuncu** temel donanımla kazanabiliyorsa kabul edilir (`StratejiKind.check`).
 - 100.000 bölüm; kampanya, günlük, haftalık ve meydan okuma modları.
 - **Ustalık:** her kazanılan seferde `1 + zorluk/3 (+1 üç yıldız)` puan; her oyunda 5 kalıcı kazanım açılır (cihazda saklanır).
-- İpucu: yapay zekânın önerdiği hamleyi gösterir.
+- İpucu: o an için iyi bir hamle önerir.
 - Bütün arayüz metinleri ve içerik adları 33 dilde (`lib/src/texts.dart`). Dört Mevsim Krallık kart metinleri TR/EN; diğer dillerde İngilizce gösterilir.
 
 Bağımlılık: [studio-core](https://github.com/taktemurr-ops/studio-core).
